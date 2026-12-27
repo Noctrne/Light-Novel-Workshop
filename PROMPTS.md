@@ -1,6 +1,6 @@
 # Prompt untuk OpenCode
 
-Buka workspace **Light Novel Workshop**, salin salah satu prompt, lalu ganti jalur dan judul sesuai buku. Prompt dijalankan di percakapan OpenCode; perintah terminal di [README](README.md) berguna jika ingin mengerjakan tahap teknis secara terpisah.
+Buka workspace **Light Novel Workshop** di OpenCode, salin salah satu prompt ke percakapan, lalu ganti jalur dan judul sesuai buku. [README](README.md) memuat prompt singkat untuk langsung mulai.
 
 ## 1. Mulai dari PDF sampai hasil akhir
 
@@ -9,7 +9,7 @@ Sunting light novel dari `novel/judul-vol-1/sumber.pdf`.
 Judul: [judul buku]. Volume: [nomor]. Bahasa hasil: Indonesia.
 Gunakan skill `sunting-novel` dan `panduan-gaya.md`. Standar bacaannya mengikuti edisi revisi Chitose, dengan tetap mengikuti suara novel ini.
 
-Siapkan atau lanjutkan proyek `novel/judul-vol-1/`. Simpan PDF sumber, naskah suntingan, glosarium, dan PDF akhir di folder yang sama. Pertahankan PDF sumber dan edisi yang sudah ada. Jika naskah sudah berbahasa Indonesia, sunting langsung dengan mengecek kembali bagian yang meragukan. Jika sumbernya berbahasa lain, terjemahkan sekaligus sunting ke bahasa Indonesia.
+Siapkan lingkungan lokal bila belum tersedia, lalu siapkan atau lanjutkan proyek `novel/judul-vol-1/`. Simpan PDF sumber, naskah suntingan, glosarium, dan PDF akhir di folder yang sama. Pertahankan PDF sumber dan edisi yang sudah ada. Jika naskah sudah berbahasa Indonesia, sunting langsung dengan mengecek kembali bagian yang meragukan. Jika sumbernya berbahasa lain, terjemahkan sekaligus sunting ke bahasa Indonesia.
 
 Kerjakan seluruh volume per adegan atau bab. Benahi diksi, struktur kalimat, rujukan, EYD V, dan tanda petik. Bedakan narasi, pikiran, dialog, serta tag ujaran. Pertahankan alur, sudut pandang, urutan adegan, detail, nama dan sapaan, ilustrasi, serta kredit. Catat keputusan istilah di `istilah.md`, simpan hasil secara bertahap di `naskah.md`, dan tandai bagian selesai setelah ditinjau. Jangan menebak bagian sumber yang tak terbaca.
 

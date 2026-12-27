@@ -13,3 +13,11 @@ novel/judul-vol-1/
 ```
 
 Semua file buku di folder ini bersifat lokal dan diabaikan Git. Cadangkan folder volume secara terpisah jika ingin membawa PDF dan riwayat kerja ke komputer lain. Untuk mulai menyunting, gunakan [prompt siap pakai](../PROMPTS.md).
+
+## Format naskah
+
+`naskah.md` menggunakan Markdown UTF-8. Pisahkan paragraf dengan satu baris kosong. Gunakan `#` untuk bab utama, `##` untuk subjudul, `***` untuk jeda adegan, dan `*…*` untuk huruf miring.
+
+- Pertahankan penanda `<!-- halaman: N -->` dan `<!-- ilustrasi: p0001-01 -->` dalam urutan sumber. Penanda halaman hanya rujukan kerja; `<!-- halaman-baru -->` yang memulai halaman cetak baru.
+- `<!-- tengah -->` dan `<!-- kanan -->` mengatur paragraf berikutnya. Penanda komentar tidak muncul di hasil PDF.
+- Hapus `<!-- belum-disunting -->` setelah halaman ditinjau. Periksa sumber atau lakukan OCR sebelum menghapus `<!-- tinjau-pindai -->`.

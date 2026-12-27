@@ -5,7 +5,9 @@ description: Menyunting atau menerjemahkan PDF light novel ke bahasa Indonesia d
 
 # Sunting novel
 
-Baca `panduan-gaya.md` dan bagian **Format naskah** di `README.md` pada root workspace. Dalam contoh perintah di bawah, jalankan `python` dari `.venv` workspace (`.\.venv\Scripts\python.exe`).
+Baca `panduan-gaya.md` dan bagian **Format naskah** di `novel/README.md`.
+
+**Siapkan lingkungan jika perlu.** Pada clone baru di Windows, gunakan Python 3.11 atau lebih baru untuk membuat `.venv` (`python -m venv .venv`) jika belum ada. Gunakan `.\.venv\Scripts\python.exe` untuk menjalankan skrip. Jika paket belum tersedia, pasang dari `requirements.txt` dengan Python tersebut (`-m pip install -r requirements.txt`). Jalankan langkah ini dari root workspace dan gunakan kembali `.venv` yang berfungsi. Tata letak menggunakan font Georgia bawaan Windows.
 
 1. **Siapkan sumber.** Gunakan berkas lokal yang disebut pengguna. Simpan PDF sumber, naskah, dan hasil akhir bersama di `novel/<slug>/`. Bila `buku.json` dan naskah sudah ada, lanjutkan proyek tersebut. Untuk proyek baru, jalankan `python skrip/siapkan.py "<PDF>" --slug <judul-singkat> --judul "<Judul>"`; gunakan slug yang sama dengan nama folder jika PDF sudah ditaruh di `novel/<slug>/`. Baca `sumber.md` bersama PDF jika urutan bloknya meragukan; ekstraksi PDF bisa memotong paragraf atau menyisipkan nomor halaman. Untuk PDF pindai, selesaikan transkripsi/OCR dan periksa hasilnya sebelum menghapus penanda `tinjau-pindai`. Jangan menebak teks yang tidak terbaca.
 2. **Sunting per adegan.** Gunakan PDF sumber untuk memeriksa hubungan subjek dan predikat, pelaku tindakan, negasi, kiasan, waktu, serta siapa yang berbicara. Rapikan kalimat dan pecah atau gabungkan paragraf seperlunya, dengan tetap mempertahankan urutan penanda halaman dan ilustrasi. Ketika kalimat terpotong oleh batas PDF sumber, selesaikan kalimat di salah satu sisi penanda; penanda halaman itu tidak menyebabkan ganti halaman cetak. Pertahankan glosarium `istilah.md` per judul. Jika memakai bantuan otomatis, kerjakan dalam bagian berurutan dan cek bagian yang pendek, terjemahan yang melompat, dialog, serta bagian penting terhadap sumber.
