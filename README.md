@@ -18,6 +18,7 @@ Satu halaman utuh dari tiap edisi *Chitose di Dalam Botol Ramune*, Volume 8. Ked
 
 | Sebelum: PDF sumber berbahasa Inggris, hlm. 8 | Sesudah: PDF final berbahasa Indonesia, hlm. 9 |
 |---|---|
-| ![Halaman utuh PDF sumber: teks bahasa Inggris, rata kiri tanpa inden paragraf](docs/contoh/sebelum.png) | ![Halaman utuh PDF final: teks bahasa Indonesia, huruf serif, inden paragraf, rata kiri-kanan, serta judul bab dan nomor di kaki halaman](docs/contoh/sesudah.png) |
+| ![Halaman utuh PDF sumber: teks bahasa Inggris, rata kiri tanpa inden paragraf](docs/contoh/sumber-inggris-halaman-08.png) | ![Halaman utuh PDF final: teks bahasa Indonesia, huruf serif, inden paragraf, rata kiri-kanan, serta judul bab dan nomor di kaki halaman](docs/contoh/final-indonesia-halaman-09.png) |
+| [Buka halaman sumber dalam ukuran penuh](docs/contoh/sumber-inggris-halaman-08.png) | [Buka halaman final dalam ukuran penuh](docs/contoh/final-indonesia-halaman-09.png) |
 
 Edisi final menata ulang paragraf, dialog, margin, tipografi, dan nomor halaman. Karena teks mengalir ulang dalam tata letak baru, adegan yang sama muncul pada nomor halaman yang berbeda.
