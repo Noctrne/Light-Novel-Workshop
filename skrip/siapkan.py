@@ -9,6 +9,8 @@ import pymupdf as fitz
 
 from proyek import MANUSCRIPT, ROOT, fingerprint, graphics
 
+PROJECT_FILES = ("buku.json", "sumber.md", MANUSCRIPT, "istilah.md")
+
 
 def text_blocks(page):
     for block in page.get_text("dict", flags=fitz.TEXTFLAGS_TEXT)["blocks"]:
@@ -63,8 +65,22 @@ def save_materials(folder, source, source_name, metadata):
             print("Lapisan teks sangat sedikit. Periksa kebutuhan OCR pada PDF.")
 
 
+def publish_materials(stage, target):
+    published = []
+    try:
+        for name in PROJECT_FILES:
+            destination = target / name
+            with (stage / name).open("rb") as source, destination.open("xb") as output:
+                published.append(destination)
+                shutil.copyfileobj(source, output)
+    except OSError:
+        for path in published:
+            path.unlink(missing_ok=True)
+        raise
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Salin PDF sumber dan siapkan naskah kerja per judul.")
+    parser = argparse.ArgumentParser(description="Siapkan naskah kerja di folder yang sama dengan PDF sumber.")
     parser.add_argument("pdf", type=Path)
     parser.add_argument("--slug", required=True, help="Nama folder, misalnya judul-vol-1.")
     parser.add_argument("--judul", required=True)
@@ -77,22 +93,34 @@ def main():
     if not args.judul.strip():
         parser.error("Judul tidak boleh kosong.")
     target = ROOT / "novel" / args.slug
-    if target.exists():
-        parser.error(f"Proyek sudah ada: {target}")
-    target.parent.mkdir(parents=True, exist_ok=True)
     try:
+        source = args.pdf.resolve(strict=True)
+        if not source.is_file():
+            raise ValueError(f"Masukan bukan berkas: {source}")
+        in_place = target.is_dir() and source.parent == target.resolve()
+        if target.exists() and not in_place:
+            raise ValueError(f"Folder tujuan sudah ada: {target}. Gunakan PDF di dalamnya atau slug baru.")
+        existing = [name for name in PROJECT_FILES if (target / name).exists()]
+        if existing:
+            raise ValueError(f"Proyek sudah disiapkan: {target} ({', '.join(existing)}). Lanjutkan naskah yang ada.")
+        target.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(prefix="siapkan-", dir=target.parent) as temp:
             stage = Path(temp) / args.slug
             stage.mkdir()
-            copy = stage / "sumber.pdf"
-            shutil.copy2(args.pdf, copy)
+            if not in_place:
+                copy = stage / "sumber.pdf"
+                shutil.copy2(source, copy)
+                source = copy
             metadata = {key: getattr(args, key).strip() for key in ("judul", "pengarang", "volume", "ilustrator")}
-            save_materials(stage, copy, copy.name, metadata)
+            save_materials(stage, source, source.name, metadata)
             (stage / "istilah.md").write_text(
                 "# Istilah dan sapaan\n\n| Di sumber | Dipakai dalam naskah | Catatan |\n|---|---|---|\n",
                 encoding="utf-8",
             )
-            stage.rename(target)
+            if in_place:
+                publish_materials(stage, target)
+            else:
+                stage.rename(target)
     except (ValueError, OSError, RuntimeError) as exc:
         parser.exit(1, f"Gagal menyiapkan proyek: {exc}\n")
     print(f"Proyek siap disunting: {target}")

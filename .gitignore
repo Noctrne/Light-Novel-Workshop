@@ -1,0 +1,18 @@
+# Bahan buku lokal: PDF sumber, naskah, metadata, dan hasil penyuntingan.
+/novel/*
+!/novel/README.md
+*.[pP][dD][fF]
+*.[eE][pP][uU][bB]
+
+# Dependensi, cache, dan artefak kerja yang bisa dibuat ulang.
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tmp
+*.log
+*.gguf
+.env
+.env.*
+!.env.example

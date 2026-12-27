@@ -27,7 +27,10 @@ def verify(path, expected_images, chapters):
                 f"Ilustrasi pada keluaran berbeda isi atau urutannya "
                 f"(hasil {len(images)}, semestinya {len(expected_images)})."
             )
-        if [entry[1] for entry in result.get_toc() if entry[0] == 1] != chapters:
+        outline = [entry for entry in result.get_toc() if entry[0] == 1]
+        if outline[:1] == [[1, "Sampul", 1]] and chapters[:1] != ["Sampul"]:
+            outline = outline[1:]
+        if [entry[1] for entry in outline] != chapters:
             raise ValueError("Penanda bab tidak cocok dengan naskah.")
         return len(result), len(images)
 
