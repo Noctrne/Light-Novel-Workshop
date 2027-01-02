@@ -112,6 +112,7 @@ def main():
                 shutil.copy2(source, copy)
                 source = copy
             metadata = {key: getattr(args, key).strip() for key in ("judul", "pengarang", "volume", "ilustrator")}
+            metadata["kata_ganti_orang_pertama"] = "aku"
             save_materials(stage, source, source.name, metadata)
             (stage / "istilah.md").write_text(
                 "# Istilah dan sapaan\n\n| Di sumber | Dipakai dalam naskah | Catatan |\n|---|---|---|\n",

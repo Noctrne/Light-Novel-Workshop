@@ -1,5 +1,6 @@
 import argparse
 from pathlib import Path
+import re
 
 import pymupdf as fitz
 
@@ -35,14 +36,38 @@ def verify(path, expected_images, chapters):
         return len(result), len(images)
 
 
-def warn_about_quotes(items):
-    pages = sorted({
-        item.page for item in items
-        if item.kind in ("body", "tengah", "kanan")
-        and item.text.count("“") != item.text.count("”")
-    })
+def text_items(items):
+    return [item for item in items if item.kind in ("body", "tengah", "kanan")]
+
+
+def verify_pronouns(items, metadata):
+    preferred = metadata.get("kata_ganti_orang_pertama")
+    other = {"aku": "saya", "saya": "aku"}.get(preferred)
+    if other is None:
+        return
+    pattern = re.compile(rf"\b{other}\b", re.IGNORECASE)
+    pages = sorted({item.page for item in text_items(items) if pattern.search(item.text)})
     if pages:
-        print("Tinjau pasangan tanda petik pada halaman sumber:", ", ".join(map(str, pages)))
+        page_list = ", ".join(map(str, pages))
+        raise ValueError(
+            f"Kata ganti proyek adalah “{preferred}”, tetapi masih ada “{other}” "
+            f"pada halaman sumber: {page_list}. Tinjau naskah sebelum mengekspor."
+        )
+
+
+def warn_about_dialogue(items):
+    quotes = set()
+    dashes = set()
+    for item in text_items(items):
+        if item.text.count("“") != item.text.count("”") or '"' in item.text:
+            quotes.add(item.page)
+        if re.match(r"^“?[—─]", item.text) and item.kind != "kanan":
+            dashes.add(item.page)
+    if quotes:
+        print("Tinjau tanda petik pada halaman sumber:", ", ".join(map(str, sorted(quotes))))
+    if dashes:
+        print("Tinjau tanda pisah pembuka: dialog, pikiran, atau narasi? Halaman sumber:",
+              ", ".join(map(str, sorted(dashes))))
 
 
 def main():
@@ -57,13 +82,14 @@ def main():
         with fitz.open(book.source) as doc:
             art = graphics(doc)
             items = manuscript(book.folder / MANUSCRIPT, len(doc), art, excerpt)
+            verify_pronouns(items, book.metadata)
             expected = [fitz.Pixmap(art[item.text].bytes(doc)).digest for item in items if item.kind == "art"]
         chapters = [item.text for item in items if item.kind == "chapter"]
         path = book.output(args.keluaran, excerpt)
         count, images = verify(path, expected, chapters)
     except (KeyError, ValueError, OSError, RuntimeError) as exc:
         parser.exit(1, f"Pemeriksaan gagal: {exc}\n")
-    warn_about_quotes(items)
+    warn_about_dialogue(items)
     print(f"PDF terverifikasi: {count} halaman, {images} ilustrasi, {len(chapters)} penanda bab.")
     print(path)
 

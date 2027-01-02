@@ -17,7 +17,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import BaseDocTemplate, Frame, Image, PageBreak, PageTemplate, Paragraph, Spacer
 from reportlab.platypus.doctemplate import LayoutError
 
-from periksa_pdf import verify, warn_about_quotes
+from periksa_pdf import verify, verify_pronouns, warn_about_dialogue
 from proyek import Book, MANUSCRIPT, graphics, manuscript, page_range
 
 
@@ -172,6 +172,7 @@ def export(book, destination, excerpt):
     with fitz.open(book.source) as doc:
         art = graphics(doc)
         items = manuscript(book.folder / MANUSCRIPT, len(doc), art, excerpt)
+        verify_pronouns(items, book.metadata)
         payloads = {}
         flattened = []
         for item in items:
@@ -190,7 +191,7 @@ def export(book, destination, excerpt):
         stage.rename(destination)
     if flattened:
         print("Periksa visual ilustrasi yang dirasterkan:", ", ".join(flattened))
-    warn_about_quotes(items)
+    warn_about_dialogue(items)
     print(f"PDF siap: {count} halaman, {images} ilustrasi, {len(chapters)} penanda bab.")
     print(destination)
 

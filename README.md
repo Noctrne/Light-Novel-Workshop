@@ -8,7 +8,7 @@ Workspace OpenCode untuk menerjemahkan dan menyunting light novel, lalu menatany
 2. Taruh PDF sumber di satu [folder per volume](novel/README.md), misalnya `novel/judul-vol-1/sumber.pdf`. Nama file asli juga boleh dipakai.
 3. Tempel prompt berikut di OpenCode dan ganti jalurnya sesuai bukumu:
 
-> Sunting seluruh volume dari `novel/judul-vol-1/sumber.pdf` menjadi novel berbahasa Indonesia yang luwes dan sesuai EYD. Gunakan alur kerja repo ini dan siapkan perangkat yang diperlukan bila belum tersedia. Pertahankan alur, detail, suara tokoh, ilustrasi, dan kredit sumber. Tata hasilnya seperti buku cetak: paragraf menjorok, teks rata kiri-kanan, dialog terpisah sesuai pembicara, dan penanda bab. Simpan naskah dan PDF final di folder yang sama dengan PDF asli tanpa menimpanya. Lanjutkan sampai hasilnya diperiksa.
+> Sunting seluruh volume dari `novel/judul-vol-1/sumber.pdf` menjadi novel berbahasa Indonesia yang luwes dan sesuai EYD. Gunakan alur kerja repo ini dan siapkan perangkat yang diperlukan bila belum tersedia. Pertahankan alur, detail, suara tokoh, ilustrasi, dan kredit sumber. Gunakan “aku” secara konsisten, cetak miring pikiran yang terucap dalam hati, dan bedakan dialog dari narasi. Tata hasilnya dengan paragraf menjorok, teks rata kiri-kanan, paragraf baru saat pembicara berganti, dan penanda bab. Simpan naskah dan PDF final di folder yang sama dengan PDF asli tanpa menimpanya. Lanjutkan sampai hasilnya diperiksa.
 
 Di Windows dengan Python terpasang, OpenCode bisa menyiapkan lingkungan lokal saat pertama kali diperlukan. Untuk melanjutkan sesi atau mengoreksi hasil, lihat [prompt lainnya](PROMPTS.md). PDF sumber, naskah kerja, dan PDF hasil tetap berada di folder volume lokal dan diabaikan Git.
 

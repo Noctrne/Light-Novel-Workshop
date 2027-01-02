@@ -21,3 +21,4 @@ Semua file buku di folder ini bersifat lokal dan diabaikan Git. Cadangkan folder
 - Pertahankan penanda `<!-- halaman: N -->` dan `<!-- ilustrasi: p0001-01 -->` dalam urutan sumber. Penanda halaman hanya rujukan kerja; `<!-- halaman-baru -->` yang memulai halaman cetak baru.
 - `<!-- tengah -->` dan `<!-- kanan -->` mengatur paragraf berikutnya. Penanda komentar tidak muncul di hasil PDF.
 - Hapus `<!-- belum-disunting -->` setelah halaman ditinjau. Periksa sumber atau lakukan OCR sebelum menghapus `<!-- tinjau-pindai -->`.
+- Proyek baru menggunakan `"kata_ganti_orang_pertama": "aku"` dalam `buku.json`. Pemeriksaan meminta koreksi jika masih ditemukan `saya`. Ubah nilainya hanya jika ragam lain memang disepakati untuk volume tersebut.
